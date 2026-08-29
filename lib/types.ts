@@ -35,7 +35,7 @@ export interface ParcelInput {
   currentYieldTHa?: number;
 }
 
-export interface CriteriaBreakdownItem {
+export interface CriteriaBreakdownEntry {
   criterion: string;
   rawValue: number | string;
   normalizedScore: number; // 0-1
@@ -48,7 +48,7 @@ export interface SuitabilityResult {
   parcelId: string;
   suitabilityScore: number; // 0-100
   suitabilityClass: SuitabilityClass;
-  criteriaBreakdown: CriteriaBreakdownItem[];
+  criteriaBreakdown: CriteriaBreakdownEntry[];
 }
 
 export interface CropRecord {
