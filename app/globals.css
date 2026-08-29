@@ -1,26 +1,160 @@
+/* app/globals.css */
+/* Tailwind CSS v4 — CSS-first config. Everything is a single
+   `@import "tailwindcss";`, and theme tokens live in `@theme` instead of
+   tailwind.config.ts. Delete tailwind.config.ts once this is in place. */
+
 @import "tailwindcss";
 
+@theme {
+  /* Primary — institutional navy. Header, primary actions, links. */
+  --color-primary-50: #eef3f8;
+  --color-primary-100: #d7e2ee;
+  --color-primary-200: #b3c7dd;
+  --color-primary-300: #87a5c6;
+  --color-primary-400: #5c81ab;
+  --color-primary-500: #3d6190;
+  --color-primary-600: #2c4a73;
+  --color-primary-700: #22395c;
+  --color-primary-800: #1a2c47;
+  --color-primary-900: #0f1c30;
+  --color-primary-950: #0a1320;
+
+  /* Accent — muted gold/ochre, evokes official seals & ceremonial trim. */
+  --color-accent-50: #faf6ec;
+  --color-accent-100: #f0e6c9;
+  --color-accent-200: #e2ce9a;
+  --color-accent-300: #d1b26a;
+  --color-accent-400: #c19a48;
+  --color-accent-500: #a97f33;
+  --color-accent-600: #8c6527;
+  --color-accent-700: #6f4f20;
+  --color-accent-800: #573f1c;
+  --color-accent-900: #453318;
+
+  /* Neutral — cool slate gray. Surfaces, text, borders. */
+  --color-neutral-25: #fbfbfc;
+  --color-neutral-50: #f6f7f8;
+  --color-neutral-100: #eceef0;
+  --color-neutral-200: #dbdfe3;
+  --color-neutral-300: #c1c7cd;
+  --color-neutral-400: #9aa3ab;
+  --color-neutral-500: #767f89;
+  --color-neutral-600: #5a626b;
+  --color-neutral-700: #454b53;
+  --color-neutral-800: #2f3439;
+  --color-neutral-900: #1d2024;
+
+  /* Suitability / status colors — deliberately desaturated, not neon. */
+  --color-status-s1-bg: #e7f0ea;
+  --color-status-s1-fg: #255c3f;
+  --color-status-s1-border: #a9c9b7;
+
+  --color-status-s2-bg: #eef1e2;
+  --color-status-s2-fg: #54662b;
+  --color-status-s2-border: #c4cfa6;
+
+  --color-status-s3-bg: #f6efdd;
+  --color-status-s3-fg: #8a6a1c;
+  --color-status-s3-border: #e0c98d;
+
+  --color-status-n1-bg: #f6e9dd;
+  --color-status-n1-fg: #8a4a1c;
+  --color-status-n1-border: #e0b48d;
+
+  --color-status-n2-bg: #f6e1e1;
+  --color-status-n2-fg: #8a241c;
+  --color-status-n2-border: #e0a3a3;
+
+  /* Typography */
+  --font-serif: Georgia, "Times New Roman", ui-serif, serif;
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Government portals favor sharp/near-sharp corners over rounded pills. */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Flat, low-elevation shadows — structure via borders, not depth. */
+  --shadow-card: 0 1px 2px 0 rgb(15 28 48 / 0.06);
+  --shadow-raised:
+    0 1px 3px 0 rgb(15 28 48 / 0.1), 0 1px 2px -1px rgb(15 28 48 / 0.06);
+
+  --tracking-wide2: 0.04em;
+
+  --container-portal: 72rem;
+
+  --spacing-header: 4.5rem;
+  --spacing-topbar: 2rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --portal-header-height: var(--spacing-header);
+  --portal-topbar-height: var(--spacing-topbar);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-neutral-50);
+  color: var(--color-neutral-800);
+  font-family: var(--font-sans);
+}
+
+/* Formal focus ring — visible, squared, no glow */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+/* Section / card primitive shared by form & result pages.
+   IMPORTANT (Tailwind v4): @apply only resolves Tailwind's OWN utility
+   classes, not other custom classes you define here. In v3 you could chain
+   `@apply portal-input;` inside another custom class and it would recurse —
+   v4 treats that as "unknown utility class" and fails the build. Any custom
+   class that reuses another custom class's styles must either (a) repeat
+   the utilities explicitly, as below, or (b) be written as a `@utility`
+   block instead of a plain class (see note under .portal-select). */
+@layer components {
+  .portal-card {
+    @apply rounded border border-neutral-200 bg-white shadow-card;
+  }
+
+  .portal-card-header {
+    @apply flex items-center justify-between border-b border-neutral-200 bg-neutral-50 px-5 py-3;
+  }
+
+  .portal-label {
+    @apply block text-sm font-semibold text-neutral-700;
+  }
+
+  .portal-input {
+    @apply mt-1 block w-full rounded border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 shadow-sm placeholder:text-neutral-400 focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600;
+  }
+
+  /* Was `@apply portal-input pr-8;` — that fails in v4 because portal-input
+     is a custom class, not a Tailwind utility. Utilities are repeated
+     explicitly here instead of chaining into .portal-input. */
+  .portal-select {
+    @apply mt-1 block w-full rounded border border-neutral-300 bg-white px-3 py-2 pr-8 text-sm text-neutral-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600;
+  }
+
+  .portal-button-primary {
+    @apply inline-flex items-center justify-center rounded bg-primary-700 px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .portal-button-secondary {
+    @apply inline-flex items-center justify-center rounded border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-700 shadow-sm transition-colors hover:bg-neutral-50;
+  }
+
+  .portal-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-wide2 text-primary-600;
+  }
+
+  .portal-table-head-cell {
+    @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-neutral-500;
+  }
 }
