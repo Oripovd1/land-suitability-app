@@ -19,9 +19,7 @@ export const SalinityCategoryEnum = z.enum(["kuchsiz", "ortacha", "kuchli"]);
 // Derived from the same REGIONS list rendered in the dropdown, so the
 // allowed values in validation and the UI can never drift apart.
 const REGION_VALUES = REGIONS.map((r) => r.value) as [string, ...string[]];
-export const RegionEnum = z.enum(REGION_VALUES, {
-  errorMap: () => ({ message: "Viloyatni tanlang" }),
-});
+export const RegionEnum = z.enum(REGION_VALUES);
 
 export const ParcelInputSchema = z
   .object({
@@ -77,4 +75,5 @@ export const ParcelInputSchema = z
     },
   );
 
-export type ParcelInputFormValues = z.infer<typeof ParcelInputSchema>;
+export type ParcelInputFormValues = z.output<typeof ParcelInputSchema>;
+export type ParcelInputFieldValues = z.input<typeof ParcelInputSchema>;

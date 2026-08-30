@@ -5,7 +5,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ParcelInputSchema, type ParcelInputFormValues } from "@/lib/schemas";
+import {
+  ParcelInputSchema,
+  type ParcelInputFieldValues,
+  type ParcelInputFormValues,
+} from "@/lib/schemas";
 import { REGIONS } from "@/lib/data/regions";
 import type { CropRecommendationResponse } from "@/lib/types";
 import { PageHeader } from "@/components/page-header";
@@ -91,21 +95,25 @@ export default function NewParcelPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ParcelInputFormValues>({
+  } = useForm<ParcelInputFieldValues>({
     resolver: zodResolver(ParcelInputSchema),
     defaultValues: {
       drainageNetworkOk: true,
     },
   });
 
-  const onSubmit = async (values: ParcelInputFormValues) => {
+  const onSubmit = async (values: ParcelInputFieldValues) => {
     setSubmitError(null);
     setIsSubmitting(true);
     try {
+      const parsedValues = ParcelInputSchema.parse(
+        values,
+      ) as ParcelInputFormValues;
+
       const res = await fetch("/api/crop-recommendation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(parsedValues),
       });
 
       if (!res.ok) {
