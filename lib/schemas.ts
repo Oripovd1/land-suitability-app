@@ -3,6 +3,7 @@
 // API routes, so client and server validation never drift apart.
 
 import { z } from "zod";
+import { REGIONS } from "./data/regions";
 
 export const MeliorativeStatusEnum = z.enum([
   "yaxshi",
@@ -14,6 +15,13 @@ export const MeliorativeStatusEnum = z.enum([
 export const SoilTextureEnum = z.enum(["qumloq", "qumoq", "soz"]);
 
 export const SalinityCategoryEnum = z.enum(["kuchsiz", "ortacha", "kuchli"]);
+
+// Derived from the same REGIONS list rendered in the dropdown, so the
+// allowed values in validation and the UI can never drift apart.
+const REGION_VALUES = REGIONS.map((r) => r.value) as [string, ...string[]];
+export const RegionEnum = z.enum(REGION_VALUES, {
+  errorMap: () => ({ message: "Viloyatni tanlang" }),
+});
 
 export const ParcelInputSchema = z
   .object({

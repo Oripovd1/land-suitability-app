@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ParcelInputSchema, type ParcelInputFormValues } from "@/lib/schemas";
+import { REGIONS } from "@/lib/data/regions";
 import type { CropRecommendationResponse } from "@/lib/types";
 import { PageHeader } from "@/components/page-header";
 
@@ -173,12 +174,21 @@ export default function NewParcelPage() {
               <Label htmlFor="region" required>
                 Viloyat
               </Label>
-              <input
+              <select
                 id="region"
-                type="text"
-                className="portal-input"
+                className="portal-select"
+                defaultValue=""
                 {...register("region")}
-              />
+              >
+                <option value="" disabled>
+                  — Tanlang —
+                </option>
+                {REGIONS.map((r) => (
+                  <option key={r.value} value={r.value}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
               <FieldError message={errors.region?.message} />
             </div>
 
